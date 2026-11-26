@@ -1,4 +1,4 @@
-# Secure Notes — Interview Task
+# Secure Notes — Task
 
 A backend-focused secure note-taking and community API with a small functional browser client. Built with Express, MongoDB/Mongoose, JWT and bcryptjs.
 
