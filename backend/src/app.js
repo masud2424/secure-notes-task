@@ -3,6 +3,19 @@ const express = require('express');
 const app = express();
 
 app.disable('x-powered-by');
+
+// CORS: allow the Netlify frontend to call this API.
+// Optional: set CORS_ORIGIN on Render to restrict (e.g. https://secure-notes-task-p43y.netlify.app). Defaults to *.
+const allowedOrigin = (process.env.CORS_ORIGIN || '*').replace(/\/$/, '');
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', allowedOrigin);
+  res.header('Vary', 'Origin');
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.header('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 
